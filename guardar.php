@@ -47,8 +47,28 @@ if (!validarCantidadProducto($cantidad)) {
 }
 
 // Validar el precio
-if (!validarPrecioProducto($precio)) {
-    header('Location: index.php?estado=precio_invalido');
+if (!validarPrecioNoVacio($precio)) {
+    header('Location: index.php?estado=precio_vacio');
+    exit;
+}
+
+if (!validarPrecioNumerico($precio)) {
+    header('Location: index.php?estado=precio_no_numerico');
+    exit;
+}
+
+if (!validarPrecioNoNegativo($precio)) {
+    header('Location: index.php?estado=precio_negativo');
+    exit;
+}
+
+if (!validarPrecioDecimales($precio)) {
+    header('Location: index.php?estado=precio_decimales');
+    exit;
+}
+
+if (!validarPrecioMaximo($precio)) {
+    header('Location: index.php?estado=precio_maximo');
     exit;
 }
 

@@ -78,6 +78,36 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'precio_vacio'): ?>
+                <div class="mensaje error">
+                    Debe escribir el precio del producto.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'precio_no_numerico'): ?>
+                <div class="mensaje error">
+                    El precio debe ser un número válido.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'precio_negativo'): ?>
+                <div class="mensaje error">
+                    El precio no puede ser negativo.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'precio_decimales'): ?>
+                <div class="mensaje error">
+                    El precio solo puede tener hasta dos decimales.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'precio_maximo'): ?>
+                <div class="mensaje error">
+                    El precio supera el límite permitido.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar.php" method="POST">
                 <div class="campo">
                     <label for="nombre">
