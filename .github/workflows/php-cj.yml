@@ -49,6 +49,8 @@ jobs:
       - name: Verificar sintaxis
         run: |
           php -l src/validaciones.php
+          php -l proveedores.php
+          php -l guardar_proveedor.php
           php -l test/test_validacion.php
           php -l test/conexion_pruebas.php
           php -l test/test_integracion.php
@@ -82,7 +84,7 @@ jobs:
       - name: Preparar archivos para publicar
         run: |
           mkdir -p publicar
-          cp index.php guardar.php publicar/
+          cp index.php guardar.php proveedores.php guardar_proveedor.php publicar/
           cp -r css src publicar/
       - name: Subir archivos a InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0

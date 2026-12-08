@@ -42,6 +42,11 @@ $estado = $_GET['estado'] ?? '';
             <p>
                 Registro y consulta de productos
             </p>
+
+            <nav class="menu">
+                <a href="index.php" class="activo">Productos</a>
+                <a href="proveedores.php">Proveedores</a>
+            </nav>
         </div>
     </header>
 

@@ -40,6 +40,38 @@ try {
             . PHP_EOL;
         $codigoSalida = 1;
     }
+
+    $nombreProveedor = 'Distribuidora Sur';
+    $telefonoProveedor = '9931234567';
+    $consultaProv = $conexion->prepare(
+        'INSERT INTO proveedores (nombre, telefono)
+         VALUES (:nombre, :telefono)'
+    );
+    $consultaProv->execute([
+        'nombre' => $nombreProveedor,
+        'telefono' => $telefonoProveedor
+    ]);
+    $idProv = $conexion->lastInsertId();
+    echo "Correcto: proveedor insertado. ID: $idProv" . PHP_EOL;
+
+    $consultaProv = $conexion->prepare(
+        'SELECT nombre, telefono
+         FROM proveedores
+         WHERE id = :id'
+    );
+    $consultaProv->execute(['id' => $idProv]);
+    $proveedor = $consultaProv->fetch();
+
+    if (
+        $proveedor !== false
+        && $proveedor['nombre'] === $nombreProveedor
+        && $proveedor['telefono'] === $telefonoProveedor
+    ) {
+        echo "CORRECTO: proveedor y telefono coinciden." . PHP_EOL;
+    } else {
+        echo "ERROR: proveedor no encontrado o datos diferentes." . PHP_EOL;
+        $codigoSalida = 1;
+    }
 } catch (PDOException $error) {
     echo "ERROR: " . $error->getMessage() . PHP_EOL;
     $codigoSalida = 1;
