@@ -8,20 +8,22 @@ try {
     $conexion->beginTransaction();
     $nombre = 'Prueba';
     $cantidad = 5;
+    $precio = '19.99';
     $consulta = $conexion->prepare(
-        'INSERT INTO productos (nombre, cantidad)
-         VALUES (:nombre, :cantidad)'
+        'INSERT INTO productos (nombre, cantidad, precio)
+         VALUES (:nombre, :cantidad, :precio)'
     );
     $consulta->execute([
         'nombre' => $nombre,
-        'cantidad' => $cantidad
+        'cantidad' => $cantidad,
+        'precio' => $precio
     ]);
     $id = $conexion->lastInsertId();
     echo "Correcto: inserción realizada. ID: $id" . PHP_EOL;
 
 
     $consulta = $conexion->prepare(
-        'SELECT nombre, cantidad
+        'SELECT nombre, cantidad, precio
      FROM productos
      WHERE id = :id'
     );
@@ -33,8 +35,9 @@ try {
         $producto !== false
         && $producto['nombre'] === $nombre
         && (int) $producto['cantidad'] === $cantidad
+        && $producto['precio'] === $precio
     ) {
-        echo "CORRECTO: nombre y cantidad coinciden." . PHP_EOL;
+        echo "CORRECTO: nombre, cantidad y precio coinciden." . PHP_EOL;
     } else {
         echo "ERROR: producto no encontrado o datos diferentes."
             . PHP_EOL;

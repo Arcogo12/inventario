@@ -16,6 +16,19 @@ $casosCantidad = [
     ["abc", false],
 ];
 
+$casosPrecio = [
+    ["19.99", true],
+    ["0", true],
+    ["100", true],
+    ["99999999.99", true],
+    ["-1", false],
+    ["12.345", false],
+    ["100000000", false],
+    ["abc", false],
+    ["", false],
+    [[], false],
+];
+
 $total = 0;
 $aprobadas = 0;
 $fallidas = 0;
@@ -42,6 +55,21 @@ foreach ($casosCantidad as [$entrada, $esperado]) {
     $total++;
     $obtenido = validarCantidadProducto($entrada);
     $etiquetaEntrada = is_string($entrada) ? "\"$entrada\"" : (string)$entrada;
+
+    if ($obtenido === $esperado) {
+        $aprobadas++;
+        echo "$etiquetaEntrada: paso\n";
+    } else {
+        $fallidas++;
+        echo "$etiquetaEntrada: no paso (falló)\n";
+    }
+}
+
+echo "\n--- Validación de Precio ---\n";
+foreach ($casosPrecio as [$entrada, $esperado]) {
+    $total++;
+    $obtenido = validarPrecioProducto($entrada);
+    $etiquetaEntrada = is_array($entrada) ? 'array' : "\"$entrada\"";
 
     if ($obtenido === $esperado) {
         $aprobadas++;

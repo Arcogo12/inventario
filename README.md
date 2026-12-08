@@ -1,9 +1,11 @@
 # Inventario
 
-- Registrar productos con nombre y cantidad
+- Registrar productos con nombre, cantidad y precio
 - Consultar el listado guardado en la base de datos
 - Mostrar de forma automática si cada producto está disponible o sin existencia
 - Validar los datos al guardar con mensajes de éxito o error
+
+El precio acepta valores desde `0` hasta `99999999.99`, con un máximo de dos decimales.
 
 
 - PHP 8 o superior (con extensión PDO MySQL)
@@ -31,6 +33,13 @@ Sí. Para que el proyecto funcione deben estar activos estos servicios
 3. Colocar el proyecto en la carpeta `www` de Laragon (ejemplo: `C:\laragon\www\inventario`)
 4. Revisar las credenciales en `config/conexion.php` (por defecto usuario `root` y contraseña vacía)
 5. Crear la base de datos e importar el SQL con estos comandos:
+
+Si ya existe la tabla `productos`, agregar la columna del precio antes de ejecutar la aplicación:
+
+```sql
+ALTER TABLE productos
+ADD precio DECIMAL(10,2) NOT NULL DEFAULT 0.00;
+```
 
 
 6. Ejecutar el proyecto con uno de estos comandos:

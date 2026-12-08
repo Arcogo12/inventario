@@ -25,3 +25,18 @@ function validarCantidadProducto($cantidad): bool
         ['options' => ['min_range' => 0]]
     ) !== false;
 }
+
+function validarPrecioProducto($precio): bool
+{
+    if (!is_int($precio) && !is_float($precio) && !is_string($precio)) {
+        return false;
+    }
+
+    $precio = trim((string) $precio);
+
+    if (preg_match('/^\d+(?:\.\d{1,2})?$/D', $precio) !== 1) {
+        return false;
+    }
+
+    return (float) $precio <= 99999999.99;
+}
