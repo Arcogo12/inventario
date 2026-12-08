@@ -7,6 +7,13 @@
 
 El precio acepta valores desde `0` hasta `99999999.99`, con un máximo de dos decimales.
 
+Validaciones del campo precio:
+- No vacío y tipo válido
+- Valor numérico (sin letras ni símbolos)
+- No negativo (`>= 0`)
+- Máximo 2 decimales
+- Límite máximo de `99999999.99`
+
 
 - PHP 8 o superior (con extensión PDO MySQL)
 - PDO (conexión a la base de datos)

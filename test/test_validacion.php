@@ -19,17 +19,20 @@ $casosCantidad = [
 $casosPrecioVacio = [
     ["25.50", true],
     ["", false],
+    ["   ", false],
     [[], false],
 ];
 
 $casosPrecioNumerico = [
     ["19.99", true],
     ["abc", false],
+    ["$50", false],
 ];
 
 $casosPrecioNoNegativo = [
     ["0", true],
     ["-1", false],
+    ["-0", false],
 ];
 
 $casosPrecioDecimales = [

@@ -51,7 +51,7 @@ $estado = $_GET['estado'] ?? '';
             <h2>Registrar producto</h2>
 
             <p class="descripcion">
-                Escriba el nombre del producto y su cantidad.
+                Escriba el nombre del producto, su cantidad y su precio.
             </p>
 
             <?php if ($estado === 'guardado'): ?>
