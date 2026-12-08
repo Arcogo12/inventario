@@ -76,6 +76,36 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'telefono_vacio'): ?>
+                <div class="mensaje error">
+                    Debe escribir el teléfono del proveedor.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'telefono_espacios'): ?>
+                <div class="mensaje error">
+                    El teléfono no debe contener espacios.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'telefono_digitos'): ?>
+                <div class="mensaje error">
+                    El teléfono solo debe contener números.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'telefono_longitud'): ?>
+                <div class="mensaje error">
+                    El teléfono debe tener exactamente 10 dígitos.
+                </div>
+            <?php endif; ?>
+
+            <?php if ($estado === 'telefono_repetido'): ?>
+                <div class="mensaje error">
+                    El teléfono no puede tener todos los dígitos iguales.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar_proveedor.php" method="POST">
                 <div class="campo">
                     <label for="nombre">

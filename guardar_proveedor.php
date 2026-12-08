@@ -29,6 +29,31 @@ if (!validarNombreProducto($nombre)) {
     exit;
 }
 
+if (!validarTelefonoNoVacio($telefono)) {
+    header('Location: proveedores.php?estado=telefono_vacio');
+    exit;
+}
+
+if (!validarTelefonoSinEspacios($telefono)) {
+    header('Location: proveedores.php?estado=telefono_espacios');
+    exit;
+}
+
+if (!validarTelefonoSoloDigitos($telefono)) {
+    header('Location: proveedores.php?estado=telefono_digitos');
+    exit;
+}
+
+if (!validarTelefonoLongitud($telefono)) {
+    header('Location: proveedores.php?estado=telefono_longitud');
+    exit;
+}
+
+if (!validarTelefonoNoRepetido($telefono)) {
+    header('Location: proveedores.php?estado=telefono_repetido');
+    exit;
+}
+
 $sentencia = $conexion->prepare(
     'INSERT INTO proveedores (nombre, telefono)
      VALUES (:nombre, :telefono)'
