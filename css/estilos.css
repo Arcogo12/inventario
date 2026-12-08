@@ -57,6 +57,27 @@ body {
     text-transform: uppercase;
 }
 
+.menu {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.menu a {
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: var(--blanco);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.14);
+    font-weight: 600;
+}
+
+.menu a.activo,
+.menu a:hover {
+    background: var(--blanco);
+    color: var(--azul-oscuro);
+}
+
 .contenedor {
     display: grid;
     grid-template-columns: 350px 1fr;
