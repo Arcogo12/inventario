@@ -1,7 +1,7 @@
 :root {
     --azul-oscuro: #082b63;
     --azul-principal: #1457a6;
-    --azul-claro: #eaf4ff;
+    --azul-claro: #1679e3;
     --turquesa: #15803d;
     --blanco: #ffffff;
     --gris-fondo: #f4f7fb;
@@ -27,12 +27,10 @@ body {
 
 .encabezado {
     padding: 36px 20px;
-    background: linear-gradient(
-        135deg,
-        var(--azul-oscuro),
-        var(--azul-principal),
-        var(--turquesa)
-    );
+    background: linear-gradient(135deg,
+            var(--azul-oscuro),
+            var(--azul-principal),
+            var(--turquesa));
     color: var(--blanco);
 }
 

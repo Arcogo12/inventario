@@ -19,13 +19,11 @@ $estado = $_GET['estado'] ?? '';
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>INVENTARIO</title>
 
@@ -37,7 +35,7 @@ $estado = $_GET['estado'] ?? '';
         <div class="contenido-encabezado">
             <p class="etiqueta">GPDS</p>
 
-            <h1>INVENTARIO</h1>
+            <h1>INVENTARIO de 10A</h1>
 
             <p>
                 Registro y consulta de productos
@@ -82,14 +80,7 @@ $estado = $_GET['estado'] ?? '';
                         Nombre del producto
                     </label>
 
-                    <input
-                        type="text"
-                        id="nombre"
-                        name="nombre"
-                        maxlength="100"
-                        placeholder="Ejemplo: Café"
-                        required
-                    >
+                    <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ejemplo: Café" required>
                 </div>
 
                 <div class="campo">
@@ -97,13 +88,7 @@ $estado = $_GET['estado'] ?? '';
                         Cantidad
                     </label>
 
-                    <input
-                        type="number"
-                        id="cantidad"
-                        name="cantidad"
-                        placeholder="Ejemplo: 10"
-                        required
-                    >
+                    <input type="number" id="cantidad" name="cantidad" placeholder="Ejemplo: 10" required>
                 </div>
 
                 <button type="submit">
@@ -191,4 +176,5 @@ $estado = $_GET['estado'] ?? '';
         U1. Planeación del proceso de desarrollo de software
     </footer>
 </body>
+
 </html>
